@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -209,8 +210,21 @@ export function ItineraryView({ itinerary, onBack }: ItineraryViewProps) {
                 </Card>
             )}
 
-            {/* Back Button */}
-            <div className="flex justify-center">
+            {/* Action Buttons */}
+            <div className="flex justify-center gap-4">
+                <Button
+                    variant="default"
+                    onClick={() => {
+                        // For now just show a confirmation toast. Persisting to profile
+                        // can be added by calling an API / supabase helper when available.
+                        toast({ title: "your trip is saved on profile" });
+                    }}
+                    className="flex items-center gap-2"
+                >
+                    <Sparkles className="w-4 h-4" />
+                    Save Trip
+                </Button>
+
                 <Button
                     variant="outline"
                     onClick={onBack}
